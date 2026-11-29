@@ -20,6 +20,7 @@
     <a href="#tour">The app</a>
     <a href="#how">How it works</a>
     <a href="#tryon">Try-on</a>
+    <a href="#refine">How I refine</a>
     <a href="#glance">vs Glance AI</a>
     <a href="#next">What's next</a>
     <a href="investors.html">Investors</a>
@@ -92,7 +93,7 @@
     <article>
       <h3>Trousers fell down. Literally.</h3>
       <p>While rebuilding everything, I found that every full-length pair of trousers had slid down to the knees during the step that drapes clothes onto the body. They were also cut longer than the legs, so the extra fabric piled up at the ankles and the crotch hung low, like harem pants. Trousers are now held at the waist, pulled in snug around the hips the way a properly sized waistband sits, and trimmed to the right length for the body.</p>
-      <p class="effect"><b>What it changed:</b> jeans finally sit where jeans should sit. I'm still checking the rest of the trouser family.</p>
+      <p class="effect"><b>What it changed:</b> all seven trouser styles (jeans, slim jeans, chinos, wide-leg, cargo, joggers and plain trousers) now sit at the waist, fit around the hips and end at the ankle.</p>
     </article>
   </div>
 
@@ -313,7 +314,47 @@
       <figure><img src="img/tryon_enh_sheet_man.webp" alt="Enhanced try-on on a second person"><figcaption>Different body, same outfits.</figcaption></figure>
       <figure><img src="img/tryon_enh_sheet_elder.webp" alt="Enhanced try-on on a third person"><figcaption>Built for every age and body, not one template.</figcaption></figure>
     </div>
-    <p class="caveat">Still rough: shoes can look small or doubled, trousers and dresses are placed rather than shaped, and removing old trousers can leave a flat panel between the legs until the realism pass. It's a visual aid. It won't tell you whether something fits.</p>
+    <h3 class="chapter-title">Version 3: a twin that wears your clothes in 3D</h3>
+    <p class="sub">Photos only show one angle. So I built a 3D dressing room where a twin with your body shape puts on your outfits, walks to the mirror, sits on the bench and waits for your verdict. These are straight from the app as it is today.</p>
+    <figure class="wide">
+      <img src="img/room_overview.webp" alt="The 3D dressing room: the twin standing on a rug, a lit wardrobe with clothes on hangers, a bed and a bench">
+      <figcaption><b>The dressing room.</b> Your clothes hang in the wardrobe, and you tap pieces to build a look. The twin wears a simple base layer until you pick something.</figcaption>
+    </figure>
+    <div class="trio">
+      <figure><img src="img/room_tee_jeans.webp" alt="The twin wearing a white tee and blue jeans"><figcaption>A tee and jeans. The jeans sit at the waist and end at the ankle.</figcaption></figure>
+      <figure><img src="img/room_dress.webp" alt="The twin wearing a red dress"><figcaption>A cotton dress that hangs and moves as one piece.</figcaption></figure>
+      <figure><img src="img/room_sweater_skirt.webp" alt="The twin wearing a green sweater over a dark skirt"><figcaption>Layers: a sweater over a skirt, with the skirt staying underneath.</figcaption></figure>
+    </div>
+    <p class="caveat">Not perfect yet: knitwear still looks a bit crumpled, the sweater's neckline sits too wide, and armpits stretch when the twin bends. You can see some of that above, and I'd rather show it than hide it.</p>
+    <p class="caveat">Still rough in the photo try-on: shoes can look small or doubled, trousers and dresses are placed rather than shaped, and removing old trousers can leave a flat panel between the legs until the realism pass. It's a visual aid. It won't tell you whether something fits.</p>
+  </div>
+</section>
+
+<!-- ============================================================ REFINE -->
+<section id="refine" class="wrap narrow">
+  <p class="eyebrow">Behind the scenes</p>
+  <h2>How I refine the clothes</h2>
+  <p class="sub">People ask why the clothes took so long to look right. The honest answer: every garment goes through the same loop, and for a while I was fixing the wrong things. Here's the loop as it works now.</p>
+
+  <ol class="steps">
+    <li><b>Start from a real sewing pattern.</b> Every type of clothing (41 of them, from tank tops to maxi dresses) begins as flat fabric panels, the same way a tailor would cut them.</li>
+    <li><b>Sew it onto a body.</b> A cloth simulation wraps the panels around a standard body, pulls the seams shut and lets the fabric settle under gravity. This happens once per type of clothing, not once per item, so a new shirt in your wardrobe reuses the shirt pattern in your colours and fabric.</li>
+    <li><b>Check everything, every time.</b> A checking page dresses the twin in every single piece, front and back, standing and mid-stride, and flags anything that tore, floats off the body or sinks into it. One look at that page tells me what's broken.</li>
+    <li><b>Fix the cause, not the garment.</b> This is the part I got wrong for a while. I used to patch the one shirt that looked bad. Now when something breaks, I ask why, and fix the step that caused it, so every garment gets better at once.</li>
+    <li><b>Let it move like fabric.</b> In the app, the clothes are simulated live while your twin moves: they can barely stretch, they can't pass through the body, and they're held where real clothes are held.</li>
+  </ol>
+
+  <figure class="wide">
+    <img src="img/cloth_before_after.webp" alt="Two shots of the twin mid-stride in a red dress. Left: the skirt splits open around the back leg. Right: the skirt stays whole.">
+    <figcaption><b>Same dress, same step.</b> On the left is the old way, with the dress glued to the skeleton: the skirt splits open around the back leg. On the right is the dress simulated as cloth, which stays in one piece and swings with the stride.</figcaption>
+  </figure>
+
+  <div class="log">
+    <article>
+      <h3>A real example: the trousers that fell down</h3>
+      <p>The checking page showed every pair of full-length trousers ending at the knee. Instead of nudging each pair up, I traced it back to the sewing step. The waistband was being let go while the seams closed, and the legs were cut longer than the body's legs, so the floor pushed them up and they slid off. I fixed those two causes (hold the waistband, cut to the right length) and pulled the waist in snug before letting the fabric settle. Then I rebuilt and rechecked all seven trouser styles. That's the loop: spot it, find why, fix the step, check everything again.</p>
+      <p class="effect"><b>Why it matters:</b> the next new garment type gets these fixes for free.</p>
+    </article>
   </div>
 </section>
 
@@ -380,7 +421,8 @@
       <div class="lane"><h3>Now</h3>
         <ul>
           <li>Run the realism engine on a real Android phone (it's arm64-only, so it can't run in our emulator)</li>
-          <li>Better shoes, and trousers shaped leg by leg</li>
+          <li>Smoother knitwear and coats in the 3D dressing room, and a proper neckline on sweaters</li>
+          <li>Better shoes in the photo try-on</li>
           <li>A cleaner instant preview: smooth sleeve edges, no flat panel between the legs</li>
           <li>Fix: the tour's Skip button sits under the status bar</li>
         </ul>
@@ -423,7 +465,7 @@
 <div class="lightbox" hidden><img alt=""><button aria-label="Close">✕</button></div>
 <script>
   const lb = document.querySelector('.lightbox'), lbImg = lb.querySelector('img');
-  document.querySelectorAll('.shots img, .phone img, figure.wide img, .duo img').forEach(img => {
+  document.querySelectorAll('.shots img, .phone img, figure.wide img, .duo img, .trio img').forEach(img => {
     img.loading = 'lazy';
     img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false; });
   });
