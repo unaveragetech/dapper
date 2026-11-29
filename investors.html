@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dapper · Investors</title>
+<meta name="description" content="Who's backing Dapper, how much has come in, and where the money goes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="index.html"><span class="mark">D</span>Dapper</a>
+  <nav>
+    <a href="index.html#update">Latest</a>
+    <a href="index.html#today">Today</a>
+    <a href="index.html#next">What's next</a>
+    <a href="investors.html">Investors</a>
+  </nav>
+</header>
+
+<main>
+<section class="wrap narrow">
+  <p class="eyebrow">Investors</p>
+  <h2>Dapper has its first backer</h2>
+  <p class="sub">I honestly didn't expect to be writing this page yet. Someone believed in Dapper enough to put real money behind it: $40 every week to keep the work going and help cover the costs of building it. It's not a fortune, but for a one-person project it matters a lot, and I want to be open about every dollar.</p>
+
+  <div class="fund">
+    <div><b>$40</b><span>every week</span></div>
+    <div><b id="total">$40</b><span>received so far</span></div>
+    <div><b id="weeks">1</b><span>week<span id="weeks-s"></span> of backing</span></div>
+  </div>
+
+  <h3>Every payment, week by week</h3>
+  <p class="sub">I add a line here each time a payment comes in, so this list is the real record and the totals above always add it up.</p>
+  <table class="ledger">
+    <thead><tr><th>Week</th><th>Date</th><th>Note</th><th class="num">Amount</th></tr></thead>
+    <tbody id="ledger">
+      <tr><td>1</td><td>29 Nov 2026</td><td>First week of backing</td><td class="num">$40.00</td></tr>
+    </tbody>
+  </table>
+
+  <div class="log" style="margin-top:40px">
+    <article>
+      <h3>Where the money goes</h3>
+      <p>All of it goes back into Dapper. Right now that means the running costs of building and testing the app: hosting, developer fees and tools, and the computer time it takes to rebuild and check every piece of clothing in the catalog. Whatever's left buys more hours of work on the parts you'll actually notice, like making clothes look and move like the real thing.</p>
+      <p class="effect"><b>My promise:</b> no fancy spending and no surprises. If that ever changes, it'll be written here first.</p>
+    </article>
+    <article>
+      <h3>To our backer</h3>
+      <p>Thank you. Seriously. You're the reason the latest round of work (cloth that moves like fabric, trousers that stay up) could get the time it needed. I'll keep this page and the progress updates honest, so you can always see exactly what your support is turning into.</p>
+      <p class="effect">Jesse</p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><span class="mark sm">D</span> Dapper · made by Jesse · <a href="index.html">Back to the project</a></p>
+</footer>
+
+<script>
+  // totals come straight from the ledger rows above, so they can never drift from the record
+  const rows = [...document.querySelectorAll('#ledger tr')];
+  const sum = rows.reduce((t, r) => t + (parseFloat(r.lastElementChild.textContent.replace(/[^0-9.]/g, '')) || 0), 0);
+  document.getElementById('total').textContent = '$' + sum.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  document.getElementById('weeks').textContent = rows.length;
+  document.getElementById('weeks-s').textContent = rows.length === 1 ? '' : 's';
+</script>
+</body>
+</html>

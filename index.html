@@ -15,12 +15,14 @@
 <header class="nav">
   <a class="brand" href="#top"><span class="mark">D</span>Dapper</a>
   <nav>
+    <a href="#update">Latest</a>
     <a href="#today">Today</a>
     <a href="#tour">The app</a>
     <a href="#how">How it works</a>
     <a href="#tryon">Try-on</a>
     <a href="#glance">vs Glance AI</a>
     <a href="#next">What's next</a>
+    <a href="investors.html">Investors</a>
   </nav>
 </header>
 
@@ -29,9 +31,10 @@
 <!-- ============================================================ HERO -->
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">Android · in active development · v0.3</p>
+    <p class="eyebrow">Android · in active development · v0.4</p>
     <h1>Your wardrobe, finally <em>thinking with you.</em></h1>
     <p class="lede">Most style apps want to sell you something new. Dapper starts with what's already in your closet. It learns the colours you reach for, the combinations you love and the ones you never wear, then builds outfits that actually make sense for your day and shows them on <strong>your own photo</strong>. Privately, on your phone.</p>
+    <p class="lede small">I'm Jesse, and I'm building Dapper because I got tired of style apps that only want to sell me more stuff. This page is where I keep track of how it's going, the good parts and the rough ones.</p>
     <div class="hero-cta">
       <a class="btn primary" href="#tour">See the app</a>
       <a class="btn ghost" href="#glance">How it compares</a>
@@ -63,6 +66,47 @@
   </div>
 </section>
 
+<!-- ============================================================ LATEST UPDATE -->
+<section id="update" class="wrap narrow">
+  <p class="eyebrow">Progress update · late November 2026</p>
+  <h2>What I've been working on</h2>
+  <p class="sub">Hey, Jesse here. The last stretch has been almost entirely about one thing: making the clothes on your 3D twin behave like real clothes. Here's what changed, what it did to the app, and where things honestly stand.</p>
+
+  <div class="log">
+    <article>
+      <h3>The dressing room got a lot more lived-in</h3>
+      <p>Your twin now lives in a proper little room. There's a bed with a rumpled duvet, a bench it actually sits on (it used to hover next to it, which was funny for about a day), a plant that finally looks like a plant, curtains, and a lit closet where your clothes hang. The twin keeps its feet on the floor, holds its head up instead of staring at the ground, and you can switch the head off without a stray neck and jaw left floating around.</p>
+      <p class="effect"><b>What it changed:</b> the room went from a test scene to somewhere you'd actually want to spend a minute picking an outfit.</p>
+    </article>
+    <article>
+      <h3>I went through every single piece in the catalog</h3>
+      <p>There are 41 kinds of clothing plus a pile of accessories and shoes. I dressed the twin in every one of them and looked at each from the front and the back. A lot of it was broken in ways you'd notice instantly: tops torn under the arms, dresses with gaps, skin poking through, sleeves bunched up like crumpled paper. So I built a checking page that dresses the twin in everything and flags anything torn, floating or sinking into the body. Now I can see the whole catalog at a glance instead of hoping I didn't miss something.</p>
+      <p class="effect"><b>What it changed:</b> bugs that used to hide until one specific outfit showed up now get caught in a single sweep.</p>
+    </article>
+    <article>
+      <h3>The big one: clothes now move like fabric</h3>
+      <p>Before, each garment was basically glued to the skeleton. When the twin walked or reached for something, the cloth stretched like rubber, sleeves tore open and skirts split down the middle. I kept patching garments one at a time, and eventually I realised that was never going to end.</p>
+      <p>So I changed the approach. Every garment is now simulated as real cloth while the twin moves. The fabric can't stretch more than a few percent. It folds instead of squashing. It's held where clothes are really held (shoulders, waistbands, cuffs) and swings everywhere else, and it can never pass through the body. A leg stepping forward pushes the skirt ahead of it, the way it would in real life. Seams are joined automatically, so no garment needs hand-stitching anymore, and an outer layer always stays on top of what's underneath.</p>
+      <p class="effect"><b>What it changed:</b> tops, sweaters, skirts and dresses now hold together through walking, reaching and sitting, and it still runs smoothly at full frame rate on my test machine.</p>
+    </article>
+    <article>
+      <h3>Trousers fell down. Literally.</h3>
+      <p>While rebuilding everything, I found that every full-length pair of trousers had slid down to the knees during the step that drapes clothes onto the body. They were also cut longer than the legs, so the extra fabric piled up at the ankles and the crotch hung low, like harem pants. Trousers are now held at the waist, pulled in snug around the hips the way a properly sized waistband sits, and trimmed to the right length for the body.</p>
+      <p class="effect"><b>What it changed:</b> jeans finally sit where jeans should sit. I'm still checking the rest of the trouser family.</p>
+    </article>
+  </div>
+
+  <div class="honest">
+    <h3>Where it honestly stands</h3>
+    <ul>
+      <li>Most clothing types look right in motion now. That's the biggest jump in quality the try-on has had so far.</li>
+      <li>A couple of pieces still look rumpled even standing still (the coat and the shirt), and the pleated skirt sits too high. That comes from how they're draped in the first place, and it's next on my list.</li>
+      <li>Armpits and knees still stretch a bit when the twin bends. That's a limit of how the animation drives the body, and fixing it properly is a bigger project.</li>
+      <li>None of this changes what Dapper is for: helping you wear what you already own. The twin just got a lot more convincing at showing it.</li>
+    </ul>
+  </div>
+</section>
+
 <!-- ============================================================ STATUS -->
 <section id="today" class="wrap">
   <h2>Where we are today</h2>
@@ -74,6 +118,7 @@
     <article class="st ok"><h3>Planner &amp; travel packing</h3><p>Plan a week without repeating pieces, add events, or pack for a trip with the fewest items that make the most outfits.</p></article>
     <article class="st ok"><h3>Insights</h3><p>What you wear most, what you never wear, gaps in your wardrobe and your most versatile pieces.</p></article>
     <article class="st ok"><h3>Privacy controls</h3><p>Per-purpose consent switches (all off by default), photos kept on the phone, one-tap delete of everything.</p></article>
+    <article class="st warn"><h3>3D dressing room</h3><p>Your twin tries on your outfits in its own room, and the clothes now move like real fabric. Most garment types look right while walking, reaching and sitting. A few still need a better drape.</p></article>
     <article class="st warn"><h3>Try-on mirror</h3><p>Puts tops, layers and jackets on your photo, shaped to your body. Dresses, trousers and shoes are placed more roughly. The instant preview is approximate; the realism pass fixes most of that.</p></article>
     <article class="st warn"><h3>On-phone realism engine</h3><p>The app speaks the Local Dream engine's protocol and works end to end against a desktop stand-in. Running the real engine on a phone is next (it needs a physical arm64 device).</p></article>
     <article class="st warn"><h3>Offline mode</h3><p>Opens instantly from your last sync with a clear banner. Edits still need a connection.</p></article>
@@ -372,7 +417,7 @@
 </main>
 
 <footer>
-  <p><span class="mark sm">D</span> Dapper · a personal project · Android · v0.3 · Built with care, tested honestly.</p>
+  <p><span class="mark sm">D</span> Dapper · made by Jesse · Android · v0.4 · Built with care, tested honestly · <a href="investors.html">Investors</a></p>
 </footer>
 
 <div class="lightbox" hidden><img alt=""><button aria-label="Close">✕</button></div>
