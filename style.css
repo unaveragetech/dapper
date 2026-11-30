@@ -212,3 +212,7 @@ footer p { display: flex; align-items: center; justify-content: center; gap: 10p
 .rules h3 { margin-top: 0; }
 .rules li { margin-bottom: 10px; }
 .duo .rules { align-self: center; }
+
+/* eleven nav links: keep them on one line on desktop */
+.nav nav { gap: 14px; }
+.nav nav a { font-size: .88rem; }
