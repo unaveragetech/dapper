@@ -32,7 +32,7 @@
 <!-- ============================================================ HERO -->
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">Android · in active development · v0.4</p>
+    <p class="eyebrow">Android · in active development · v0.5</p>
     <h1>Your wardrobe, finally <em>thinking with you.</em></h1>
     <p class="lede">Most style apps want to sell you something new. Dapper starts with what's already in your closet. It learns the colours you reach for, the combinations you love and the ones you never wear, then builds outfits that actually make sense for your day and shows them on <strong>your own photo</strong>. Privately, on your phone.</p>
     <p class="lede small">I'm Jesse, and I'm building Dapper because I got tired of style apps that only want to sell me more stuff. This page is where I keep track of how it's going, the good parts and the rough ones.</p>
@@ -42,7 +42,7 @@
     </div>
     <ul class="hero-facts">
       <li><b>12</b> screens built</li>
-      <li><b>124</b> automated tests</li>
+      <li><b>167</b> automated tests</li>
       <li><b>0</b> photos uploaded by default</li>
     </ul>
   </div>
@@ -74,6 +74,12 @@
   <p class="sub">Hey, Jesse here. The last stretch has been almost entirely about one thing: making the clothes on your 3D twin behave like real clothes. Here's what changed, what it did to the app, and where things honestly stand.</p>
 
   <div class="log">
+    <article>
+      <h3>The finishing pass: every garment, every screen</h3>
+      <p>This round I went back through everything that still looked off and fixed it at the source. Coats, jackets and cardigans were slipping off the shoulders, because their open fronts had nothing holding them up. They now drape buttoned, the way you'd actually see them in a fitting room. Sweaters, tees and long-sleeves got proper crew necks instead of a wide scoop. Knit sleeves now end at the wrist instead of bunching over the hand, and every pair of trousers ends at the ankle. The pleated skirt was the stubborn one: the pattern it came from could never be sewn shut at the waist, so I rebuilt it as a gathered skirt that hangs properly.</p>
+      <p>Then I checked the whole thing. All 77 pieces in the catalog (41 garments, plus accessories and shoes) were dressed on the twin mid-stride, and every one of them dresses correctly. I opened every screen in the app looking for errors (there were none) and ran the full set of backend tests, which all pass.</p>
+      <p class="effect"><b>What it changed:</b> there's no garment left in the catalog that falls off, tears open or sinks into the body. The photos below are the current state of every piece.</p>
+    </article>
     <article>
       <h3>The dressing room got a lot more lived-in</h3>
       <p>Your twin now lives in a proper little room. There's a bed with a rumpled duvet, a bench it actually sits on (it used to hover next to it, which was funny for about a day), a plant that finally looks like a plant, curtains, and a lit closet where your clothes hang. The twin keeps its feet on the floor, holds its head up instead of staring at the ground, and you can switch the head off without a stray neck and jaw left floating around.</p>
@@ -119,7 +125,7 @@
     <article class="st ok"><h3>Planner &amp; travel packing</h3><p>Plan a week without repeating pieces, add events, or pack for a trip with the fewest items that make the most outfits.</p></article>
     <article class="st ok"><h3>Insights</h3><p>What you wear most, what you never wear, gaps in your wardrobe and your most versatile pieces.</p></article>
     <article class="st ok"><h3>Privacy controls</h3><p>Per-purpose consent switches (all off by default), photos kept on the phone, one-tap delete of everything.</p></article>
-    <article class="st warn"><h3>3D dressing room</h3><p>Your twin tries on your outfits in its own room, and the clothes now move like real fabric. Most garment types look right while walking, reaching and sitting. A few still need a better drape.</p></article>
+    <article class="st ok"><h3>3D dressing room</h3><p>Your twin tries on your outfits in its own room, and all 41 garment types dress correctly and move like real fabric. Layering a coat over another top on a fuller body still looks a little lumpy.</p></article>
     <article class="st warn"><h3>Try-on mirror</h3><p>Puts tops, layers and jackets on your photo, shaped to your body. Dresses, trousers and shoes are placed more roughly. The instant preview is approximate; the realism pass fixes most of that.</p></article>
     <article class="st warn"><h3>On-phone realism engine</h3><p>The app speaks the Local Dream engine's protocol and works end to end against a desktop stand-in. Running the real engine on a phone is next (it needs a physical arm64 device).</p></article>
     <article class="st warn"><h3>Offline mode</h3><p>Opens instantly from your last sync with a clear banner. Edits still need a connection.</p></article>
@@ -288,7 +294,7 @@
     <div><b>Android app</b><p>Kotlin · Jetpack Compose · ML Kit · MediaPipe Tasks · OkHttp</p></div>
     <div><b>Backend</b><p>Python · FastAPI · SQLAlchemy · Pillow · OpenCV</p></div>
     <div><b>Image engine</b><p>Stable Diffusion 1.5 few-step (Dreamshaper-8 + Hyper-SD) via the Local Dream protocol</p></div>
-    <div><b>Quality</b><p>76 backend tests · 48 Android tests · Kotlin maths checked against the Python reference</p></div>
+    <div><b>Quality</b><p>119 backend tests passing · 48 Android tests · every garment checked on the twin mid-stride · Kotlin maths checked against the Python reference</p></div>
   </div>
 </section>
 
@@ -325,7 +331,15 @@
       <figure><img src="img/room_dress.webp" alt="The twin wearing a red dress"><figcaption>A cotton dress that hangs and moves as one piece.</figcaption></figure>
       <figure><img src="img/room_sweater_skirt.webp" alt="The twin wearing a green sweater over a dark skirt"><figcaption>Layers: a crew-neck sweater over a skirt.</figcaption></figure>
     </div>
-    <p class="caveat">Not perfect yet: knitwear cuffs still look a bit ragged, coats are crumpled, and armpits stretch when the twin bends. I'd rather show you that than hide it.</p>
+    <div class="duo">
+      <figure><img src="img/catalog_tops.webp" alt="A grid of the twin wearing every top, sweater, jacket and coat in the catalog, front and back, mid-stride"><figcaption>Every top, knit and coat in the catalog, front and back, caught mid-stride.</figcaption></figure>
+      <figure><img src="img/catalog_bottoms.webp" alt="A grid of the twin wearing every pair of trousers, shorts and skirt in the catalog, mid-stride"><figcaption>Every pair of trousers, shorts and skirt, same check.</figcaption></figure>
+    </div>
+    <figure class="wide">
+      <img src="img/room_tee_pleated.webp" alt="The twin in the dressing room wearing a white tee and a green gathered skirt">
+      <figcaption><b>The rebuilt pleated skirt.</b> It hangs from the waist in soft folds instead of sliding down to the hips.</figcaption>
+    </figure>
+    <p class="caveat">Not perfect yet: a coat layered over another top can look lumpy on a fuller body, the pleated skirt is really a gathered skirt (the pattern tool has no true pleats), and armpits stretch a little when the twin bends. I'd rather show you that than hide it.</p>
     <p class="caveat">Still rough in the photo try-on: shoes can look small or doubled, trousers and dresses are placed rather than shaped, and removing old trousers can leave a flat panel between the legs until the realism pass. It's a visual aid. It won't tell you whether something fits.</p>
   </div>
 </section>
@@ -421,7 +435,7 @@
       <div class="lane"><h3>Now</h3>
         <ul>
           <li>Run the realism engine on a real Android phone (it's arm64-only, so it can't run in our emulator)</li>
-          <li>Smoother coats and shirts in the 3D dressing room, and neater cuffs on knitwear</li>
+          <li>Smoother layering when a coat goes over another top</li>
           <li>Better shoes in the photo try-on</li>
           <li>A cleaner instant preview: smooth sleeve edges, no flat panel between the legs</li>
           <li>Fix: the tour's Skip button sits under the status bar</li>
@@ -459,7 +473,7 @@
 </main>
 
 <footer>
-  <p><span class="mark sm">D</span> Dapper · made by Jesse · Android · v0.4 · Built with care, tested honestly · <a href="investors.html">Investors</a></p>
+  <p><span class="mark sm">D</span> Dapper · made by Jesse · Android · v0.5 · Built with care, tested honestly · <a href="investors.html">Investors</a></p>
 </footer>
 
 <div class="lightbox" hidden><img alt=""><button aria-label="Close">✕</button></div>
