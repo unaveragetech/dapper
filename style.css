@@ -216,3 +216,8 @@ footer p { display: flex; align-items: center; justify-content: center; gap: 10p
 /* eleven nav links: keep them on one line on desktop */
 .nav nav { gap: 14px; }
 .nav nav a { font-size: .88rem; }
+
+/* old-vs-new pairs: one comparison per row, wide */
+.compare .shots.pairs { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.compare .shots.pairs img { width: 100%; max-width: 520px; height: auto; border-radius: 16px; }
+@media (min-width: 900px) { .compare .shots.pairs:has(img:nth-child(2)) { grid-template-columns: 1fr 1fr; } }
