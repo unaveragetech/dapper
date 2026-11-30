@@ -206,3 +206,9 @@ footer p { display: flex; align-items: center; justify-content: center; gap: 10p
 .split .row p { margin: 4px 0 0; color: var(--ink2); font-size: .95rem; }
 .split .amt { font-family: Fraunces, serif; font-size: 1.5rem; }
 @media (max-width: 760px) { .trio { grid-template-columns: 1fr; } }
+
+.anim img { border-radius: 14px; background: #12100e; }
+.rules { background: rgba(255,255,255,.05); border-radius: var(--radius); padding: 24px 26px; }
+.rules h3 { margin-top: 0; }
+.rules li { margin-bottom: 10px; }
+.duo .rules { align-self: center; }

@@ -21,6 +21,7 @@
     <a href="#how">How it works</a>
     <a href="#tryon">Try-on</a>
     <a href="#refine">How I refine</a>
+    <a href="#physics">Physics</a>
     <a href="#glance">vs Glance AI</a>
     <a href="#next">What's next</a>
     <a href="investors.html">Investors</a>
@@ -372,6 +373,40 @@
   </div>
 </section>
 
+<!-- ============================================================ PHYSICS -->
+<section id="physics" class="band dark">
+  <div class="wrap">
+    <p class="eyebrow">See it move</p>
+    <h2>The draping physics, in motion</h2>
+    <p class="sub">A still photo can't show you whether clothes behave. These clips can. Each pair is the same garment, the same twin and the same moment of the same animation. The only difference is how the cloth is handled.</p>
+
+    <figure class="wide anim">
+      <img src="img/physics_walk.webp" alt="Side-by-side animation of the twin walking in a red dress. On the left the skirt tears open behind the trailing leg; on the right it stays whole and swings with the stride.">
+      <figcaption><b>Walking.</b> On the left, the dress is glued to the skeleton, the way most 3D avatars do it. Watch the back of the skirt: it tears open behind the trailing leg, because each side is following a different thigh. On the right, the same dress is simulated as cloth. It stays in one piece, the leg pushes the fabric forward, and the hem swings and settles after each step.</figcaption>
+    </figure>
+
+    <figure class="wide anim">
+      <img src="img/physics_spin.webp" alt="Side-by-side animation of the twin spinning in a blue circle skirt">
+      <figcaption><b>A spin in a circle skirt.</b> Both versions flare, because the skirt was cut that way. The cloth version carries the fabric through the turn: the hem lags behind the body and keeps moving after it stops, instead of being locked to the hips.</figcaption>
+    </figure>
+
+    <div class="duo">
+      <figure class="anim"><img src="img/physics_maxi.webp" alt="Animation of the twin walking in a long green silk maxi dress"><figcaption><b>A silk maxi dress.</b> Full length, swaying with each step. Look closely on the longest strides and you'll see the hem part around the back leg. That's the next thing I'm tightening up.</figcaption></figure>
+      <div class="rules">
+        <h3>What the cloth is never allowed to do</h3>
+        <ul>
+          <li><b>Stretch like rubber.</b> Woven fabric can only stretch about 3%. It folds instead of squashing.</li>
+          <li><b>Pass through the body.</b> It rests on the real skin, and a leg or arm always pushes it out of the way.</li>
+          <li><b>Slide off.</b> It's held where clothes are really held, at the shoulders, waistband and cuffs, and swings everywhere else.</li>
+          <li><b>Tear at the seams.</b> Seams are joined automatically when a garment loads, so nothing needs stitching by hand.</li>
+          <li><b>Swap layers.</b> A coat always stays outside the shirt under it.</li>
+        </ul>
+        <p class="note">All of this runs live on the device, in about 2 to 7 thousandths of a second per garment each frame, so the dressing room stays smooth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================================================ GLANCE -->
 <section id="glance" class="wrap">
   <h2>Dapper and Glance AI</h2>
@@ -436,6 +471,7 @@
         <ul>
           <li>Run the realism engine on a real Android phone (it's arm64-only, so it can't run in our emulator)</li>
           <li>Smoother layering when a coat goes over another top</li>
+          <li>Keep long hems closed around the back leg on big strides</li>
           <li>Better shoes in the photo try-on</li>
           <li>A cleaner instant preview: smooth sleeve edges, no flat panel between the legs</li>
           <li>Fix: the tour's Skip button sits under the status bar</li>
