@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dapper · Style that learns you</title>
-<meta name="description" content="Dapper is an Android wardrobe app that learns your style from the clothes you actually own, builds outfits that make sense, and shows them on your own photo, privately, on your phone.">
+<meta name="description" content="Dapper is a wardrobe app for Android, Windows and Linux that learns your style from the clothes you actually own, builds outfits that make sense, and shows them on your own photo, privately, on your phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
 <!-- ============================================================ HERO -->
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">Android · in active development · v0.5</p>
+    <p class="eyebrow">Android · Windows · Linux · in active development · v0.6</p>
     <h1>Your wardrobe, finally <em>thinking with you.</em></h1>
     <p class="lede">Most style apps want to sell you something new. Dapper starts with what's already in your closet. It learns the colours you reach for, the combinations you love and the ones you never wear, then builds outfits that actually make sense for your day and shows them on <strong>your own photo</strong>. Privately, on your phone.</p>
     <p class="lede small">I'm Jesse, and I'm building Dapper because I got tired of style apps that only want to sell me more stuff. This page is where I keep track of how it's going, the good parts and the rough ones.</p>
@@ -43,7 +43,7 @@
     </div>
     <ul class="hero-facts">
       <li><b>12</b> screens built</li>
-      <li><b>167</b> automated tests</li>
+      <li><b>160+</b> automated tests</li>
       <li><b>0</b> photos uploaded by default</li>
     </ul>
   </div>
@@ -70,10 +70,43 @@
 
 <!-- ============================================================ LATEST UPDATE -->
 <section id="update" class="wrap narrow">
-  <p class="eyebrow">Progress update · late November 2026</p>
+  <p class="eyebrow">Progress update · December 2026</p>
   <h2>What I've been working on</h2>
-  <p class="sub">Hey, Jesse here. The last stretch has been almost entirely about one thing: making the clothes on your 3D twin behave like real clothes. Here's what changed, what it did to the app, and where things honestly stand.</p>
+  <p class="sub">Hey, Jesse here. Three big things since the last update: the 3D twin got a new, fully rigged body, every item in your wardrobe now has a proper picture, and the whole app has been rebuilt in the Godot game engine so one project can ship to Android, Windows and Linux. Here's what changed and where things honestly stand.</p>
 
+  <div class="log">
+    <article>
+      <h3>One app for Android, Windows and Linux</h3>
+      <p>Dapper is now also a Godot 4.8 project, with every main screen ported: Today, Closet, Scan, the body editor, the stylist, planner, insights, shop, travel and your profile. It talks to the same server as the web app, so your wardrobe is the same everywhere. The same project builds a Windows app, a Linux app and an Android app. iOS is set up but not built yet: Apple only lets a Mac with Xcode do the final build, and that needs a developer team ID.</p>
+      <div class="duo">
+        <figure><img src="img/godot_today.webp" alt="The new Today screen: outfits built from your own clothes, each with a score"><figcaption>Today</figcaption></figure>
+        <figure><img src="img/godot_shop.webp" alt="Shop and samples: catalogue items shown as real pictures"><figcaption>Shop &amp; samples</figcaption></figure>
+      </div>
+      <p class="effect"><b>What it changed:</b> one codebase instead of a separate app per platform. I've run the Windows build on my PC. The Android and Linux builds are made but I haven't run them on a device yet.</p>
+    </article>
+    <article>
+      <h3>A much nicer closet</h3>
+      <p>The dressing room is now a walk-in closet: wooden floor, panelled walls, shelving with lit interiors and drawers, a hat shelf, a shoe wall, an island, a rug, a mirror and a window. Your clothes hang up as real pictures, and you can orbit around the room, tap an item to look at it, or hit "Try it on" and watch your twin walk over, change and check the mirror. "Love it" and "Not for me" feed back into what Dapper suggests next.</p>
+      <div class="duo">
+        <figure><img src="img/godot_closet.webp" alt="The new closet with the twin dressed in a white shirt, jeans and sneakers"><figcaption>The closet, twin dressed</figcaption></figure>
+        <figure><img src="img/godot_wardrobe.webp" alt="The wardrobe list with item pictures"><figcaption>Wardrobe</figcaption></figure>
+      </div>
+      <p class="effect"><b>What it changed:</b> picking an outfit feels like standing in front of your own wardrobe instead of looking at a test scene.</p>
+    </article>
+    <article>
+      <h3>A new body for the twin, and clothes that fit it</h3>
+      <p>The twin now uses a fully rigged body built on the open-source Humanoit/MHR model, which gives real joints and far more natural movement. Clothes are fitted to that body when they load, and I fixed the odd lump that used to show on the back of every garment. The standing, walking and sitting poses were rebuilt too, so the arms no longer glitch when the twin sits on the bench.</p>
+      <p class="effect"><b>What it changed:</b> the twin stands and moves like a person, and the clothes follow it.</p>
+    </article>
+    <article>
+      <h3>Every item has a picture</h3>
+      <p>Items now show a proper picture wherever they appear: the cut-out from your scan, a built-in template image of that type of garment (60 of them), or a photo of the item itself. Before, many were flat placeholders. A few are still imperfect: one dress photo keeps a white patch, a shirt photo still shows a mannequin, and some tinted shoes and jewellery look flat.</p>
+      <p class="effect"><b>What it changed:</b> lists, outfits and the closet look like a real wardrobe.</p>
+    </article>
+  </div>
+
+  <details class="earlier">
+    <summary>Earlier updates · November 2026</summary>
   <div class="log">
     <article>
       <h3>Shoes, jewellery, waistbands and legs that stay inside dresses</h3>
@@ -110,10 +143,13 @@
       <p class="effect"><b>What it changed:</b> all seven trouser styles (jeans, slim jeans, chinos, wide-leg, cargo, joggers and plain trousers) now sit at the waist, fit around the hips and end at the ankle.</p>
     </article>
   </div>
+  </details>
 
   <div class="honest">
     <h3>Where it honestly stands</h3>
     <ul>
+      <li>The Godot version is not a full 1:1 copy of the web app yet. Still missing: "Fit to me" from tape measurements, the true-to-measure body and studio render screen, cloth simulation, the twin wandering around or sitting on the bench, weather, photo looks, in-app updates and opening the camera directly (photos come from files for now).</li>
+      <li>The new closet uses the older mannequin, not the new rigged body yet. Clothes fit it, but a loose shirt still hangs wide at the neck.</li>
       <li>Most clothing types look right in motion now. That's the biggest jump in quality the try-on has had so far.</li>
       <li>A couple of pieces still look rumpled even standing still (the coat and the shirt), and the pleated skirt sits too high. That comes from how they're draped in the first place, and it's next on my list.</li>
       <li>Armpits and knees still stretch a bit when the twin bends. That's a limit of how the animation drives the body, and fixing it properly is a bigger project.</li>
@@ -133,13 +169,15 @@
     <article class="st ok"><h3>Planner &amp; travel packing</h3><p>Plan a week without repeating pieces, add events, or pack for a trip with the fewest items that make the most outfits.</p></article>
     <article class="st ok"><h3>Insights</h3><p>What you wear most, what you never wear, gaps in your wardrobe and your most versatile pieces.</p></article>
     <article class="st ok"><h3>Privacy controls</h3><p>Per-purpose consent switches (all off by default), photos kept on the phone, one-tap delete of everything.</p></article>
+    <article class="st ok"><h3>Windows &amp; Linux apps</h3><p>The Godot version builds a Windows app and a Linux app from the same project. The Windows one runs against the server; the Linux one is built but I haven't run it.</p></article>
+    <article class="st warn"><h3>Godot port of the app</h3><p>All the main screens work with the same server. Not everything is there yet: measurement fitting, the true-to-measure body, cloth simulation, weather and photo looks are still on the web version only.</p></article>
     <article class="st ok"><h3>3D dressing room</h3><p>Your twin tries on your outfits in its own room, and all 41 garment types dress correctly and move like real fabric. Layering a coat over another top on a fuller body still looks a little lumpy.</p></article>
     <article class="st warn"><h3>Try-on mirror</h3><p>Puts tops, layers and jackets on your photo, shaped to your body. Dresses, trousers and shoes are placed more roughly. The instant preview is approximate; the realism pass fixes most of that.</p></article>
     <article class="st warn"><h3>On-phone realism engine</h3><p>The app speaks the Local Dream engine's protocol and works end to end against a desktop stand-in. Running the real engine on a phone is next (it needs a physical arm64 device).</p></article>
     <article class="st warn"><h3>Offline mode</h3><p>Opens instantly from your last sync with a clear banner. Edits still need a connection.</p></article>
     <article class="st plan"><h3>Smart reminders</h3><p>"Tomorrow's outfit" and laundry nudges.</p></article>
     <article class="st plan"><h3>Calendar &amp; dress codes</h3><p>Read an invite, suggest the right level of dressy.</p></article>
-    <article class="st plan"><h3>iOS</h3><p>The backend is ready for it; the app is Android-only for now.</p></article>
+    <article class="st plan"><h3>iOS</h3><p>The Godot project has an iOS setup, but the final build needs a Mac with Xcode and an Apple developer team ID, so it hasn't been built.</p></article>
   </div>
 </section>
 
@@ -497,6 +535,7 @@
     <div class="roadmap">
       <div class="lane"><h3>Now</h3>
         <ul>
+          <li>Bring the Godot closet up to the web app: the new rigged body, measurement fitting, cloth simulation</li>
           <li>Run the realism engine on a real Android phone (it's arm64-only, so it can't run in our emulator)</li>
           <li>Smoother layering when a coat goes over another top</li>
           <li>Better shoes in the photo try-on</li>
@@ -517,7 +556,7 @@
           <li>Style evolution: noticing how your taste changes over months</li>
           <li>"Make something like this photo, from my closet"</li>
           <li>Capsule wardrobe: the fewest pieces that make the most outfits</li>
-          <li>iOS</li>
+          <li>iOS (needs a Mac and an Apple developer team ID)</li>
         </ul>
       </div>
     </div>
@@ -536,7 +575,7 @@
 </main>
 
 <footer>
-  <p><span class="mark sm">D</span> Dapper · made by Jesse · Android · v0.5 · Built with care, tested honestly · <a href="investors.html">Investors</a></p>
+  <p><span class="mark sm">D</span> Dapper · made by Jesse · Android · Windows · Linux · v0.6 · Built with care, tested honestly · <a href="investors.html">Investors</a></p>
 </footer>
 
 <div class="lightbox" hidden><img alt=""><button aria-label="Close">✕</button></div>
